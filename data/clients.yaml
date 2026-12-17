@@ -1,0 +1,12 @@
+# Clientes de consultoría de DeBeAndo.
+# Para mostrar el logo oficial, deja el archivo (SVG o PNG) en static/clients/
+# y pon su nombre en "logo". Sin logo, se muestra el nombre como texto.
+- name: "Factorial"
+  url: "https://factorialhr.com"
+  logo: ""
+- name: "Zynap"
+  url: "https://zynap.com"
+  logo: ""
+- name: "OneClick"
+  url: "https://oneclick.es/es/"
+  logo: ""

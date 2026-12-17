@@ -1,0 +1,15 @@
+{{- $p := site.Home.Params -}}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <a class="brand brand-light" href="{{ site.Home.RelPermalink }}">{{ partial "logo.html" . }}<span>DeBeAndo</span></a>
+      <p>{{ $p.footer.tagline }}</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ partial "mailto.html" . | strings.TrimSpace }}" data-mail data-mail-text>{{ partial "email-text.html" . }}</a>
+      <a href="{{ site.Params.github }}" rel="noopener">GitHub</a>
+      <a href="{{ site.Params.x }}" rel="me noopener">X</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">© {{ now.Year }} DeBeAndo. {{ $p.footer.rights }}</div>
+</footer>

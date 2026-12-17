@@ -1,0 +1,37 @@
+baseURL = "https://debeando.com/"
+title = "DeBeAndo"
+defaultContentLanguage = "es"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[params]
+  # El correo se monta con JavaScript para evitar robots de spam: nunca aparece completo en el HTML.
+  email_user = "nicola"
+  email_domain = "debeando.com"
+  github = "https://github.com/debeando"
+  x = "https://x.com/debeando"
+  author = "Nicola Strappazzon"
+  linkedin = "https://www.linkedin.com/in/nicola-strappazzon-carotenuto/"
+  github_personal = "https://github.com/nicola-strappazzon"
+  website_personal = "https://nicola.strappazzon.me"
+
+[languages]
+  [languages.es]
+    label = "Español"
+    locale = "es-ES"
+    weight = 1
+  [languages.en]
+    label = "English"
+    locale = "en-US"
+    weight = 2
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+
+[minify]
+  minifyOutput = true

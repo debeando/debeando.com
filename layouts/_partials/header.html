@@ -1,0 +1,26 @@
+{{- $p := site.Home.Params -}}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="DeBeAndo">
+      {{ partial "logo.html" . }}<span>DeBeAndo</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
+      {{- range $p.nav }}
+      <a href="{{ site.Home.RelPermalink }}{{ .href }}">{{ .label }}</a>
+      {{- end }}
+      <span class="lang">
+        {{- range site.Home.AllTranslations }}
+        {{- if eq .Language.Lang site.Language.Lang }}
+        <span class="lang-current">{{ upper .Language.Lang }}</span>
+        {{- else }}
+        <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" title="{{ .Language.Label }}">{{ upper .Language.Lang }}</a>
+        {{- end }}
+        {{- end }}
+      </span>
+      <a class="btn btn-primary btn-sm" href="{{ partial "mailto.html" . | strings.TrimSpace }}" data-mail>{{ $p.cta_short }}</a>
+    </nav>
+  </div>
+</header>

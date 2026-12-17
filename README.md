@@ -1,10 +1,12 @@
-# DeBeAndo
+# debeando.com
 
-## Dev Env
+Sitio de consultoría MySQL construido con [Hugo](https://gohugo.io/).
 
 ```bash
-docker-compose build
-docker-compose up
+hugo server        # desarrollo en http://localhost:1313
+hugo --minify      # build en ./public
 ```
 
-Go to: [http://127.0.0.1:4000](http://127.0.0.1:4000)
+- Textos de la página: `content/_index.md` (es) y `content/_index.en.md` (en).
+- Plantillas: `layouts/`, estilos: `assets/css/main.css`.
+- Se publica automáticamente con GitHub Actions al hacer push a `gh-pages`.

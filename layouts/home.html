@@ -1,0 +1,309 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $mailto := partial "mailto.html" . | strings.TrimSpace -}}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ $p.hero.eyebrow }}</p>
+      <h1>{{ $p.hero.title }}</h1>
+      <p class="lead">{{ $p.hero.lead }}</p>
+      <ul class="pillars">{{ range $p.hero.pillars }}<li>{{ partial "icon.html" "check" }}{{ . }}</li>{{ end }}</ul>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ $mailto }}" data-mail>{{ $p.hero.primary }} {{ partial "icon.html" "arrow" }}</a>
+        <a class="btn btn-ghost" href="#servicios">{{ $p.hero.secondary }}</a>
+      </div>
+      <p class="note">{{ $p.hero.note }}</p>
+    </div>
+    <div class="hero-card" role="img" aria-label="{{ $p.hero.card.subtitle }}">
+      <div class="card-head">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <div>
+          <strong>{{ $p.hero.card.title }}</strong>
+          <small>{{ $p.hero.card.subtitle }}</small>
+        </div>
+      </div>
+      <ul class="findings">
+        {{- range $p.hero.card.items }}
+        {{- $icon := cond (eq .status "ok") "check" (cond (eq .status "warn") "alert" "x") }}
+        <li class="is-{{ .status }}">{{ partial "icon.html" $icon }}<code>{{ .text }}</code></li>
+        {{- end }}
+      </ul>
+      <div class="card-foot">{{ $p.hero.card.footer }}</div>
+    </div>
+  </div>
+</section>
+
+{{- with hugo.Data.clients }}
+<section class="clients" aria-label="{{ $p.clients.title }}">
+  <div class="container clients-inner">
+    <p class="clients-title">{{ $p.clients.title }}</p>
+    <ul class="clients-list">
+      {{- range . }}
+      <li>
+        {{- $inner := cond (ne .logo "") (printf `<img src="%s" alt="%s" loading="lazy">` (printf "clients/%s" .logo | relURL) .name) (printf `<span>%s</span>` .name) }}
+        {{- if .url }}<a href="{{ .url }}" rel="noopener" target="_blank">{{ $inner | safeHTML }}</a>{{ else }}{{ $inner | safeHTML }}{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+<section class="section" id="problemas">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ $p.problems.eyebrow }}</p>
+      <h2>{{ $p.problems.title }}</h2>
+    </header>
+    <div class="grid grid-3">
+      {{- range $p.problems.items }}
+      <article class="problem">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="servicios">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ $p.services.eyebrow }}</p>
+      <h2>{{ $p.services.title }}</h2>
+      <p class="lead">{{ $p.services.lead }}</p>
+    </header>
+    <div class="grid grid-2">
+      {{- range $p.services.items }}
+      <article class="service">
+        <div class="service-icon">{{ partial "icon.html" .icon }}</div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <ul class="checks">
+          {{- range .points }}<li>{{ partial "icon.html" "check" }}{{ . }}</li>{{ end }}
+        </ul>
+        <p class="ideal">{{ .ideal }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section-ai" id="ia">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ $p.ai.eyebrow }}</p>
+      <h2>{{ $p.ai.title }}</h2>
+      <p class="lead">{{ $p.ai.lead }}</p>
+    </header>
+    <div class="grid grid-3">
+      {{- range $p.ai.items }}
+      <article class="ai-card">
+        <div class="ai-icon">{{ partial "icon.html" .icon }}</div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <ul class="checks">
+          {{- range .points }}<li>{{ partial "icon.html" "check" }}{{ . }}</li>{{ end }}
+        </ul>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tecnologias">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ $p.tech.eyebrow }}</p>
+      <h2>{{ $p.tech.title }}</h2>
+      <p class="lead">{{ $p.tech.lead }}</p>
+    </header>
+    <div class="tech-grid">
+      {{- range where $p.tech.items "featured" true }}
+      <div class="tech tech-featured">
+        <h3>{{ .name }}</h3>
+        <p>{{ .detail }}</p>
+      </div>
+      {{- end }}
+    </div>
+    <h3 class="infra-title">{{ $p.tech.also_title }}</h3>
+    <div class="tech-grid tech-also">
+      {{- range where $p.tech.items "featured" "!=" true }}
+      <div class="tech">
+        <h3>{{ .name }}</h3>
+        <p>{{ .detail }}</p>
+      </div>
+      {{- end }}
+    </div>
+    <h3 class="infra-title">{{ $p.tech.infra_title }}</h3>
+    <ul class="infra">
+      {{- range $p.tech.infra }}
+      <li><strong>{{ .name }}</strong><span>{{ .detail }}</span></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-hood" id="bajo-el-capo">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ $p.hood.eyebrow }}</p>
+      <h2>{{ $p.hood.title }}</h2>
+      <p class="lead">{{ $p.hood.lead }}</p>
+    </header>
+    <div class="hood-grid">
+      <div class="terminal" role="img" aria-label="{{ $p.hood.terminal_title }}">
+        <div class="terminal-bar"><span class="dots"><i></i><i></i><i></i></span><span>{{ $p.hood.terminal_title }}</span></div>
+        <pre>{{ range $p.hood.lines }}<span class="t-prompt">{{ .p }}</span> <span class="t-cmd">{{ .c }}</span>
+<span class="t-note">{{ if eq .p "$" }}#{{ else }}--{{ end }} {{ .n }}</span>
+{{ end }}<span class="t-prompt">$</span> <span class="t-cursor"></span></pre>
+      </div>
+      <div class="hood-areas">
+        {{- range $p.hood.areas }}
+        <div>
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{- with $p.oss }}
+<section class="section section-alt" id="open-source">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ .eyebrow }}</p>
+      <h2>{{ .title }}</h2>
+      <p class="lead">{{ .lead }}</p>
+    </header>
+    <div class="grid grid-3">
+      {{- range .items }}
+      <a class="oss" href="{{ .url }}" rel="noopener" target="_blank">
+        <h3><span class="oss-prompt">$</span> {{ .name }}</h3>
+        <p>{{ .text }}</p>
+        <span class="oss-link">{{ strings.TrimPrefix "https://" .url }} {{ partial "icon.html" "arrow" }}</span>
+      </a>
+      {{- end }}
+    </div>
+    <p class="oss-more"><a class="btn btn-ghost" href="{{ site.Params.github }}" rel="noopener" target="_blank">{{ .more }} {{ partial "icon.html" "arrow" }}</a></p>
+  </div>
+</section>
+{{- end }}
+
+<section class="section" id="casos">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ $p.cases.eyebrow }}</p>
+      <h2>{{ $p.cases.title }}</h2>
+      <p class="lead">{{ $p.cases.lead }}</p>
+    </header>
+    <div class="grid grid-3">
+      {{- range $p.cases.items }}
+      <article class="case">
+        <p class="case-metric">{{ .metric }}<span>{{ .label }}</span></p>
+        <h3>{{ .sector }}</h3>
+        <dl class="case-story">
+          <dt>{{ $p.cases.challenge_label }}</dt><dd>{{ .challenge }}</dd>
+          <dt>{{ $p.cases.solution_label }}</dt><dd>{{ .solution }}</dd>
+        </dl>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- with $p.about }}
+<section class="section section-alt about" id="sobre-mi">
+  <div class="container about-grid">
+    <figure class="about-photo">
+      <img src="{{ "nicola-strappazzon.jpg" | relURL }}" width="460" height="460" alt="{{ .photo_alt }}" loading="lazy">
+    </figure>
+    <div>
+      <p class="eyebrow">{{ .eyebrow }}</p>
+      <h2>{{ .title }}</h2>
+      <p class="about-role">{{ .role }}</p>
+      {{- range .paragraphs }}
+      <p>{{ . }}</p>
+      {{- end }}
+      <ul class="about-facts">{{ range .facts }}<li>{{ . }}</li>{{ end }}</ul>
+      <p class="about-links">
+        {{- range .links }}
+        {{- $u := "" }}
+        {{- if .key }}{{ $u = index site.Params .key }}{{ else if hasPrefix .href "/" }}{{ $u = .href }}{{ else }}{{ $u = printf "%s%s" site.Home.RelPermalink .href }}{{ end }}
+        <a class="btn btn-ghost btn-sm" href="{{ $u }}"{{ if .key }} rel="me noopener"{{ end }}>{{ .label }} {{ partial "icon.html" "arrow" }}</a>
+        {{- end }}
+      </p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<section class="section" id="proceso">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">{{ $p.process.eyebrow }}</p>
+      <h2>{{ $p.process.title }}</h2>
+    </header>
+    <ol class="steps">
+      {{- range $i, $s := $p.process.steps }}
+      <li>
+        <span class="step-num">{{ add $i 1 | printf "%02d" }}</span>
+        <h3>{{ $s.title }}</h3>
+        <p>{{ $s.text }}</p>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-dark" id="por-que">
+  <div class="container why-grid">
+    <header class="section-head">
+      <p class="eyebrow">{{ $p.why.eyebrow }}</p>
+      <h2>{{ $p.why.title }}</h2>
+      <p class="lead">{{ $p.why.lead }}</p>
+    </header>
+    <div class="grid grid-2 why-list">
+      {{- range $p.why.items }}
+      <div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container faq-grid">
+    <header class="section-head">
+      <p class="eyebrow">{{ $p.faq.eyebrow }}</p>
+      <h2>{{ $p.faq.title }}</h2>
+    </header>
+    <div class="faq">
+      {{- range $p.faq.items }}
+      <details>
+        <summary>{{ .q }}</summary>
+        <p>{{ .a }}</p>
+      </details>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container contact-box">
+    <div>
+      <h2>{{ $p.contact.title }}</h2>
+      <p>{{ $p.contact.text }}</p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-light" href="{{ $mailto }}" data-mail>{{ partial "icon.html" "mail" }} {{ $p.contact.button }}</a>
+      <a class="contact-email" href="{{ $mailto }}" data-mail data-mail-text>{{ partial "email-text.html" . }}</a>
+    </div>
+  </div>
+</section>
+{{ end }}

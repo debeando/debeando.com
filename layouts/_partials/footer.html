@@ -11,5 +11,11 @@
       <a href="{{ site.Params.x }}" rel="me noopener">X</a>
     </div>
   </div>
-  <div class="container footer-bottom">© {{ now.Year }} DeBeAndo. {{ $p.footer.rights }}</div>
+  <div class="container footer-bottom">
+    <span>© {{ now.Year }} DeBeAndo. {{ $p.footer.rights }}</span>
+    <span class="footer-legal">
+      {{- if eq site.Language.Lang "es" }}<a href="{{ "aviso-legal/" | relLangURL }}">Aviso legal</a> · <a href="{{ "privacidad/" | relLangURL }}">Privacidad</a>
+      {{- else }}<a href="{{ "legal-notice/" | relLangURL }}">Legal notice</a> · <a href="{{ "privacy/" | relLangURL }}">Privacy</a>{{ end }}
+    </span>
+  </div>
 </footer>

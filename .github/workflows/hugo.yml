@@ -25,7 +25,15 @@ jobs:
           extended: true
       - id: pages
         uses: actions/configure-pages@v5
-      - run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      # Si existe el archivo MAINTENANCE, se publica solo la página de "en preparación".
+      # Para volver a publicar la web completa, borra MAINTENANCE y haz push.
+      - run: |
+          if [ -f MAINTENANCE ]; then
+            mkdir -p public
+            cp maintenance/* static/logo.png static/favicon.png public/
+          else
+            hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public

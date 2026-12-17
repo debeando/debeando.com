@@ -9,9 +9,9 @@ sitemap = { disable = true }
 
 Esta web es sencilla a propósito: **no tiene formularios, no usa cookies, no tiene analítica ni seguimiento** y no carga contenido de terceros. El único dato personal que trato es el que tú decidas enviarme por correo electrónico.
 
-## Responsable
+## Responsable del tratamiento
 
-- **Responsable:** Nicola Strappazzon, profesional autónomo que opera con el nombre comercial DeBeAndo.
+- **Nombre:** Nicola Strappazzon, profesional autónomo que opera con el nombre comercial DeBeAndo.
 - **Contacto:** {{< email >}}
 
 ## Qué datos trato y para qué

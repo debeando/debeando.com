@@ -9,9 +9,9 @@ sitemap = { disable = true }
 
 This website is simple on purpose: **it has no forms, no cookies, no analytics or tracking**, and it loads no third-party content. The only personal data I handle is whatever you choose to send me by email.
 
-## Controller
+## Data controller
 
-- **Controller:** Nicola Strappazzon, self-employed professional trading as DeBeAndo.
+- **Name:** Nicola Strappazzon, self-employed professional trading as DeBeAndo.
 - **Contact:** {{< email >}}
 
 ## What data I process and why

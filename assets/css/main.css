@@ -98,7 +98,8 @@ code { font-family: var(--mono); font-size: .88em; }
 /* Sections */
 .section { padding: 104px 0; }
 .section-alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
-.section-head { max-width: 720px; margin-bottom: 56px; }
+.section-head { max-width: 900px; margin-bottom: 56px; }
+.section-head p { max-width: 720px; }
 .grid { display: grid; gap: 24px; }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -218,7 +219,7 @@ code { font-family: var(--mono); font-size: .88em; }
 .footer-links a:hover { color: var(--blue); }
 .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 .footer-legal a { color: inherit; }
-.footer-legal a:hover { color: #fff; }
+.footer-legal a:hover { color: var(--blue); text-decoration: underline; }
 
 /* Responsive */
 /* Clients */
@@ -277,6 +278,8 @@ code { font-family: var(--mono); font-size: .88em; }
 .post-meta { font-size: .88rem; color: var(--muted); }
 .post-meta a { color: var(--blue); }
 .prose { max-width: 760px; padding: 56px 0 24px; }
+.prose.legal { max-width: none; padding-bottom: 80px; }
+.prose.legal > :first-child { margin-top: 0; }
 .prose h2 { margin-top: 2.2em; font-size: 1.5rem; }
 .prose h3 { margin-top: 1.8em; }
 .prose img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }

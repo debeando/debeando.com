@@ -11,10 +11,10 @@ sitemap = { disable = true }
 
 - **Titular:** Nicola Strappazzon, profesional autónomo.
 - **Nombre comercial:** DeBeAndo.
-- **Actividad:** consultoría de bases de datos.
+- **Actividad:** Consultoría de bases de datos.
 - **Contacto:** {{< email >}}
 
-Los datos fiscales completos del titular se facilitan a cada cliente en la propuesta y en el contrato de servicios.
+El titular ejerce su actividad como profesional autónomo desde su domicilio particular. Por motivos de seguridad y de protección de su intimidad, el domicilio y el número de identificación fiscal no se publican en esta web. Ambos datos se facilitan, sin ningún inconveniente, a cualquier cliente o interesado que los solicite por correo electrónico, y figuran en todo caso en la propuesta, en el contrato de servicios y en las facturas.
 
 ## Condiciones de uso
 

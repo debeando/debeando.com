@@ -11,10 +11,10 @@ sitemap = { disable = true }
 
 - **Owner:** Nicola Strappazzon, self-employed professional.
 - **Trade name:** DeBeAndo.
-- **Activity:** database consulting.
+- **Activity:** Database consulting.
 - **Contact:** {{< email >}}
 
-The owner's full tax details are provided to each client in the proposal and the services contract.
+The owner works as a self-employed professional from a private home. For security and privacy reasons, the home address and tax identification number are not published on this website. Both are provided without any problem to any client or interested party who requests them by email, and they always appear in the proposal, the services contract and the invoices.
 
 ## Terms of use
 
